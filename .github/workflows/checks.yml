@@ -10,13 +10,13 @@ permissions:
 jobs:
   checks:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-      - name: Run non-writing checks
-        shell: ${{ matrix.shell }}
+      - name: Run Windows PowerShell 5.1 checks
+        shell: powershell
+        run: .\tests\Test-ChargeLimit.ps1
+      - name: Run PowerShell 7 checks
+        shell: pwsh
         run: .\tests\Test-ChargeLimit.ps1
