@@ -1,0 +1,5 @@
+# Keep machine-specific battery reports and traces out of Git.
+battery-report.*
+sleepstudy-report.*
+*.etl
+*.log
