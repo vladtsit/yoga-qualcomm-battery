@@ -4,6 +4,21 @@ A PowerShell utility that switches the hardware charging ceiling between **80% a
 
 The script uses the installed Qualcomm driver. It does not install a driver, require a reboot, or change Secure Boot settings.
 
+## Standalone UI
+
+An independent [Yoga Qualcomm Battery UI](https://github.com/vladtsit/yoga-qualcomm-battery-ui) provides a fixed standalone Windows app with **40/60/80/100** charge options and 5-point hysteresis. The [v0.2.6 prerelease](https://github.com/vladtsit/yoga-qualcomm-battery-ui/releases/tag/v0.2.6) is the latest UI release. The UI is optional; this PowerShell utility does not require it.
+
+This script repository remains the **80/100-only** source utility baseline. The newer UI repository supports **40/60/80/100**. The 40% and 60% options are experimental and physically unverified; the 80% and 100% settings are the source-utility baseline.
+
+> **Usage warnings**
+>
+> - Review the source before running it. Elevation is needed only for `Open` and `Set` operations where the Windows device handle requires it; `Check` and `Status` do not require administrator rights.
+> - The exact compatibility gate is intentional: Lenovo Yoga Slim 7x 14Q8X9, machine type 83ED, BIOS NHCN62WW, and the exact checked Qualcomm driver are required for charge control. Do not bypass it.
+> - The script has no readback of the programmed threshold. Success only means the driver request completed; observe actual charging behavior and the battery level.
+> - Firmware and charging behavior can be risky: stop use and disconnect or shut down if unexpected charging behavior occurs.
+> - No support is provided for modified hardware, other Lenovo or Qualcomm configurations, or different BIOS/driver combinations.
+> - The standalone UI is unsigned, so Windows SmartScreen may show a warning.
+
 ## Compatibility
 
 | Feature | Requirements |
@@ -86,3 +101,7 @@ Run the non-writing checks on Windows:
 The checks parse the PowerShell script, compile its native declarations, verify the expected Windows structure sizes, and test that conflicting or unsupported invocations are rejected. They do not open the Qualcomm driver or send a charge request. Firmware behavior was verified separately on an 83ED. See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
 
 This is an independent utility and is not affiliated with Lenovo, Qualcomm, or Microsoft.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). The software is provided without warranty and with limited liability, as described in the MIT License.
